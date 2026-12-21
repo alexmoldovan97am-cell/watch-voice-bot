@@ -82,7 +82,7 @@ Secrets stay in files next to `config.yml` (they are git-ignored):
 ```bash
 cd /opt/watch-voice-bot/server
 cp config.example.yml config.yml
-echo 'POLLINATIONS_API_KEY=your-pollinations-key' > .env   # recommended: fills all three chains
+echo 'POLLINATIONS_API_KEY=your-pollinations-key > .env   # recommended: fills all three chains
 echo 'your_groq_key'      > groq.key        # optional, Groq fallback
 echo 'your_cartesia_key'  > cartesia.key    # optional, Cartesia TTS primary
 chmod 600 .env groq.key cartesia.key
@@ -106,7 +106,7 @@ What `config.yml` controls — the defaults are the values tested in agent-bot:
 Example `.env` file:
 
 ```bash
-POLLINATIONS_API_KEY=sk_your_pollinations_key
+POLLINATIONS_API_KEY=your-pollinations-key
 ```
 
 ### 2.3 Run
@@ -238,7 +238,7 @@ install.sh                   one-shot server installer
 
 | symptom | cause / fix |
 |---|---|
-| `--check` prints `FAIL ASR` / `FAIL chat` / `FAIL TTS` | the keys are missing: put `POLLINATIONS_API_KEY=...` in `server/.env`, or add `groq.key` / `cartesia.key` |
+| `--check` prints `FAIL ASR` / `FAIL chat` / `FAIL TTS` | the keys are missing: put `POLLINATIONS_API_KEY=your-pollinations-key in `server/.env`, or add `groq.key` / `cartesia.key` |
 | `FAIL ffmpeg on PATH` | `apt install -y ffmpeg` |
 | watch says `Retea: ConnectException` / timeout | wrong IP/port in the app (`--es url`), firewall / provider security group on 9010, or the watch has no network route to the VPS (public IP needed — the watch cannot use Tailscale) |
 | watch says `Eroare 422` | audio too short or silent — talk closer to the watch / lower the `prag` slider |
