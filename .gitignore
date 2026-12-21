@@ -1,0 +1,14 @@
+.env
+server/config.yml
+server/venv/
+server/*.key
+server/groq.key
+server/cartesia.key
+server/__pycache__/
+*.pyc
+*.wav
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.apk.idsig

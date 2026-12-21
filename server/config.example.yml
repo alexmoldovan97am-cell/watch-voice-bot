@@ -1,0 +1,57 @@
+# watch-voice-bot server configuration.
+# Copy to config.yml and edit: values below are the ones tested in agent-bot
+# (metro-deva-voice), with placeholder keys — put your own keys.
+#
+# Secrets live in files next to this config (or in the environment):
+#   pollinations.env / POLLINATIONS_API_KEY   Pollinations key (ASR, chat, TTS fallback)
+#   groq.key                                   Groq key (ASR + chat fallback, optional)
+#   cartesia.key                               Cartesia key (TTS primary, optional)
+
+watch_upload:
+  host: 0.0.0.0        # 127.0.0.1 if you put a tunnel (Tailscale / SSH) in front
+  port: 9010
+
+asr:
+  # Primary: Pollinations MAI transcribe (needs POLLINATIONS_API_KEY).
+  # The model auto-detects the language and rejects language/temperature params.
+  pollinations_model: microsoft/mai-transcribe-2.5
+  pollinations_timeout: 30
+  # Fallback: Groq whisper (optional; file with the API key; empty = disabled)
+  groq_key_file: groq.key
+  groq_model: whisper-large-v3-turbo
+  groq_timeout: 20
+  language: ro
+
+voice_chat:
+  history: 12          # messages kept as context between turns (6 exchanges)
+  timeout: 30
+  # Any OpenAI-compatible /chat/completions endpoint; keys are tried in order,
+  # a 401/403/422/429/5xx or a refusal moves on to the next one.
+  providers:
+    - name: pollinations
+      base_url: https://gen.pollinations.ai/v1/chat/completions
+      key_env: POLLINATIONS_API_KEY
+      model: deepseek/deepseek-v4.1-flash-1214
+    # - name: groq
+    #   base_url: https://api.groq.com/openai/v1/chat/completions
+    #   key_files: [groq.key]       # one file per key, in order
+    #   model: openai/gpt-oss-120b
+
+tts:
+  # Cartesia sonic-3 primary (cartesia_key_file + cartesia_voice); Pollinations
+  # fallback (tts.model + tts.voice). For Pollinations only, empty cartesia_voice.
+  cartesia_key_file: cartesia.key
+  cartesia_model: sonic-3
+  cartesia_voice: 1f30205f-36d6-4f07-992d-fe4791980e87  # Ilinca - Cheerful Navigator, ro-RO (public)
+  cartesia_emotion: excited
+  cartesia_version: "2025-04-16"
+  model: microsoft/mai-voice-2.1-flash
+  voice: ro-RO-Ioana
+  timeout: 30
+  gain: 1.8            # PCM amplification before downsampling to 16 kHz (1.0 = none)
+
+# Persona injected as the system prompt of every spoken turn.
+persona: >
+  Ești un asistent vocal prietenos pe ceasul smart. Răspunde-i utilizatorului
+  cald și relaxat, în limba în care ți se vorbește; fii scurt — maximum două
+  propoziții. Nu folosi markdown sau emoji.

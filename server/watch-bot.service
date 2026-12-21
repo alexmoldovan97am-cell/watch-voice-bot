@@ -1,0 +1,19 @@
+[Unit]
+Description=watch-voice-bot (POST /transcribe -> ASR -> chat -> TTS)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/watch-voice-bot/server
+ExecStart=/opt/watch-voice-bot/server/venv/bin/python watch_bot.py -c config.yml
+EnvironmentFile=-/opt/watch-voice-bot/server/.env
+Environment=PYTHONUNBUFFERED=1
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=watch-voice-bot
+
+[Install]
+WantedBy=multi-user.target
