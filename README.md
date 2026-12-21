@@ -26,9 +26,9 @@ server with their own API keys.
   - **Groq** (optional) — fallback for ASR and chat
   - **Cartesia** (optional) — primary TTS (sonic-3); without it the Pollinations voice speaks
 - a Wear OS watch (Android 8+, minSdk 26) that can reach your VPS on TCP 9010
-  (public IP + open port, or a VPN your watch supports — note that Wear OS watches
-  cannot run the Tailscale app, so a public IP with the port firewalled to your
-  watch's network is the practical path)
+  (public IP + open port; Wear OS watches generally cannot run VPN apps like
+  Tailscale, so a public IP with the port firewalled to your watch's network is
+  the practical path)
 - `adb` on your computer (to install the APK and set the server address)
 
 ---
