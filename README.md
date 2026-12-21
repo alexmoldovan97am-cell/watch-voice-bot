@@ -82,7 +82,7 @@ Secrets stay in files next to `config.yml` (they are git-ignored):
 ```bash
 cd /opt/watch-voice-bot/server
 cp config.example.yml config.yml
-echo 'POLLINATIONS_API_KEY=sk_your_pollinations_key' > .env   # recommended: fills all three chains
+echo 'POLLINATIONS_API_KEY=your-pollinations-key' > .env   # recommended: fills all three chains
 echo 'your_groq_key'      > groq.key        # optional, Groq fallback
 echo 'your_cartesia_key'  > cartesia.key    # optional, Cartesia TTS primary
 chmod 600 .env groq.key cartesia.key
